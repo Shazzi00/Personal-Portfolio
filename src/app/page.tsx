@@ -1,65 +1,306 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Download, ChevronDown } from "lucide-react";
+import SkillsCloud from "@/components/SkillsCloud";
+import AboutMe from "@/components/AboutMe";
+import ProjectsGrid from "@/components/ProjectsGrid";
+import ContactSection from "@/components/ContactSection";
+
+const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About Me" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
+];
+
+const statusLines = [
+  "AVAILABLE FOR FREELANCE & CONTRACT ROLES",
+  "SPECIALIZING IN MERN STACK & NEXT.JS ARCHITECTURES",
+  "CRAFTING PIXEL-PERFECT INTERFACES WITH TAILWIND V4",
+  "OPEN TO GLOBAL REMOTE OPPORTUNITIES",
+];
+
+const terminalLogs = [
+  "git commit -m 'deploy portfolio v2.0'",
+  "npm run build --success",
+  "mongodb://cluster0: connected",
+  "next-server: listening on port 3000",
+  "status: 200 OK",
+];
 
 export default function Home() {
+  const [activeSection, setActiveSection] = useState("home");
+  const [textIndex, setTextIndex] = useState(0);
+  const [logIndex, setLogIndex] = useState(0);
+  const [time, setTime] = useState("");
+
+  // 1. Monitor scrolling to dynamically update the active navbar section
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: "-30% 0px -50% 0px", 
+      threshold: 0,
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    navItems.forEach((item) => {
+      const element = document.getElementById(item.id);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  // 2. Loop for the upper status badge
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTextIndex((prevIndex) => (prevIndex + 1) % statusLines.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, []);
+
+  // 3. Loop for the bottom terminal console log
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLogIndex((prevIndex) => (prevIndex + 1) % terminalLogs.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // 4. Live Ticking Clock
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setTime(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+    };
+    updateTime();
+    const timer = setInterval(updateTime, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    // FIX: Added pt-[90px] here to offset the document layout so elements don't hide under the fixed navbar on load
+    <div className="min-h-screen bg-brand-dark text-white relative px-6 md:px-16 lg:px-24 overflow-x-hidden pt-[90px]">
+      
+      {/* FULL-PAGE LINE GRID BOXES & NEON EFFECTS */}
+      <div className="absolute inset-0 pointer-events-none z-0">
+        <div 
+          className="absolute inset-0 mix-blend-normal" 
+          style={{
+            backgroundImage: `
+              linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px)
+            `,
+            backgroundSize: '48px 48px'
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+        <motion.div 
+          animate={{ opacity: [0.12, 0.22, 0.12], scale: [1, 1.08, 1] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[-12%] right-[-10%] w-[650px] h-[650px] bg-brand-teal/20 blur-[130px] rounded-full"
+        />
+        <motion.div 
+          animate={{ opacity: [0.08, 0.16, 0.08], scale: [1, 1.04, 1] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+          className="absolute bottom-[25%] left-[-12%] w-[550px] h-[550px] bg-emerald-500/10 blur-[110px] rounded-full"
+        />
+      </div>
+
+      {/* FIXED NAVBAR: Pinned directly to viewport context with custom side alignment margins */}
+      <header className="fixed top-0 left-0 right-0 flex justify-between items-center px-6 md:px-16 lg:px-24 border-b border-gray-800/30 h-[90px] bg-brand-dark/70 backdrop-blur-md z-50 transition-all duration-300">
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="text-xl font-bold tracking-tight text-white select-none cursor-pointer"
+          onClick={() => document.getElementById("home")?.scrollIntoView({ behavior: "smooth" })}
+        >
+          Sheraz_<span className="text-brand-teal">Design</span>
+        </motion.div>
+        
+        {/* Tracked Navbar Links */}
+        <nav className="flex gap-8 text-sm font-medium h-full items-center">
+          {navItems.map((item) => (
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              key={item.id}
+              href={`#${item.id}`}
+              className={`relative py-2 transition-colors duration-300 select-none ${
+                activeSection === item.id ? "text-brand-teal" : "text-gray-400 hover:text-white"
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              {item.label}
+              
+              {/* Animated Underline */}
+              {activeSection === item.id && (
+                <motion.div
+                  layoutId="activeNavbarUnderline"
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand-teal shadow-[0_1px_8px_rgba(20,184,166,0.4)]"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      {/* Hero Body Layout Grid */}
+      <main id="home" className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 min-h-[calc(100vh-90px)] py-12 relative pb-40 z-10">
+        
+        {/* Left Column: Headline & CTAs */}
+        <div className="lg:col-span-7 space-y-6">
+          
+          {/* Dynamic Rolling Status Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="inline-flex items-center gap-2.5 bg-gray-900/60 backdrop-blur-md border border-gray-800/85 px-4 py-2 rounded-full text-xs font-mono text-gray-300 shadow-sm select-none cursor-default hover:border-brand-teal/30 transition-colors overflow-hidden h-9"
+          >
+            <span className="relative flex h-2 w-2 flex-shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            
+            <div className="relative overflow-hidden h-4 flex items-center pr-2">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={textIndex}
+                  initial={{ y: 16, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -16, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                  className="whitespace-nowrap tracking-wide"
+                >
+                  {statusLines[textIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="pt-1"
+          >
+            <h1 className="tracking-tight leading-none uppercase select-none mb-4">
+              <span className="text-sm md:text-base font-mono tracking-widest text-brand-teal block normal-case font-bold mb-4">
+                Hi, I am Sheraz Asad
+              </span>
+              <span className="text-5xl md:text-6xl lg:text-7xl font-black block text-white mb-2">
+                Full Stack Mind.
+              </span>
+              <span className="text-5xl md:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-emerald-400 block">
+                Front-End Soul.
+              </span>
+            </h1>
+          </motion.div>
+
+          {/* Action Triggers */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="flex flex-wrap items-center gap-4 pt-2"
+          >
+            <a 
+              href="#contact" 
+              className="bg-brand-teal hover:bg-brand-teal-hover text-brand-dark font-bold px-8 py-3.5 rounded-full transition-all shadow-lg shadow-brand-teal/20 hover:scale-105 active:scale-95 inline-block text-center cursor-pointer"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Hire me
+            </a>
+            
+            <a 
+              href="/Sheraz-Asad_CV.pdf"
+              download="Sheraz-Asad_CV.pdf"
+              className="flex items-center gap-2 bg-gray-900/60 hover:bg-gray-800/80 border border-gray-800 text-gray-200 font-semibold px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer"
+            >
+              Download CV
+              <Download size={16} />
+            </a>
+          </motion.div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* Right Column: Floating Asset Circle Cloud */}
+        <div className="lg:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <SkillsCloud />
+          </motion.div>
         </div>
+
+        {/* Console Status Bar */}
+        <div className="absolute bottom-20 left-0 w-full border-t border-b border-gray-800/40 bg-gray-950/20 backdrop-blur-[2px] py-3 hidden md:flex justify-between items-center px-4 font-mono text-[11px] text-gray-500 select-none">
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2">
+              <span className="text-brand-teal">LOC:</span>
+              <span className="text-gray-400">PAKISTAN / REMOTE</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-brand-teal">TIME:</span>
+              <span className="text-gray-400 min-w-[65px]">{time || "00:00:00"}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 pr-2">
+            <span className="text-emerald-500 font-bold animate-pulse">●</span>
+            <span className="text-gray-600">CONSOLE:</span>
+            <div className="relative h-4 overflow-hidden min-w-[220px] text-right">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={logIndex}
+                  initial={{ y: 10, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -10, opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="text-gray-400 block font-bold text-emerald-400/80"
+                >
+                  {terminalLogs[logIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+
+        {/* ACCENT SCROLL MODULE */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8, duration: 0.5 }}
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer group"
+          onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
+        >
+          <motion.div
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="text-gray-500 group-hover:text-brand-teal transition-colors bg-gray-900/60 border border-gray-800/80 p-2 rounded-full flex items-center justify-center shadow-lg group-hover:border-brand-teal/30 backdrop-blur-sm"
+          >
+            <ChevronDown size={16} />
+          </motion.div>
+        </motion.div>
+
       </main>
+
+      {/* Structural Sub-Sections */}
+      <div className="relative z-10">
+        <AboutMe />
+        <ProjectsGrid />
+        <ContactSection />
+      </div>
+      
     </div>
   );
 }
