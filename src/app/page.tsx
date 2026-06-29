@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Download, ChevronDown } from "lucide-react";
+import { Download, ChevronDown, Menu, X } from "lucide-react";
 import SkillsCloud from "@/components/SkillsCloud";
 import AboutMe from "@/components/AboutMe";
 import ProjectsGrid from "@/components/ProjectsGrid";
@@ -35,6 +35,15 @@ export default function Home() {
   const [textIndex, setTextIndex] = useState(0);
   const [logIndex, setLogIndex] = useState(0);
   const [time, setTime] = useState("");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Force page to load at the very top and disable browser scroll history restoration
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+  }, []);
 
   // 1. Monitor scrolling to dynamically update the active navbar section
   useEffect(() => {
@@ -90,8 +99,7 @@ export default function Home() {
   }, []);
 
   return (
-    // FIX: Added pt-[90px] here to offset the document layout so elements don't hide under the fixed navbar on load
-    <div className="min-h-screen bg-brand-dark text-white relative px-6 md:px-16 lg:px-24 overflow-x-hidden pt-[90px]">
+    <div className="min-h-screen bg-brand-dark text-white relative px-4 sm:px-6 md:px-16 lg:px-24 overflow-x-hidden pt-[80px] md:pt-[90px]">
       
       {/* FULL-PAGE LINE GRID BOXES & NEON EFFECTS */}
       <div className="absolute inset-0 pointer-events-none z-0">
@@ -108,28 +116,31 @@ export default function Home() {
         <motion.div 
           animate={{ opacity: [0.12, 0.22, 0.12], scale: [1, 1.08, 1] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[-12%] right-[-10%] w-[650px] h-[650px] bg-brand-teal/20 blur-[130px] rounded-full"
+          className="absolute top-[-12%] right-[-10%] w-[300px] sm:w-[650px] h-[300px] sm:h-[650px] bg-brand-teal/20 blur-[80px] sm:blur-[130px] rounded-full"
         />
         <motion.div 
           animate={{ opacity: [0.08, 0.16, 0.08], scale: [1, 1.04, 1] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-          className="absolute bottom-[25%] left-[-12%] w-[550px] h-[550px] bg-emerald-500/10 blur-[110px] rounded-full"
+          className="absolute bottom-[25%] left-[-12%] w-[250px] sm:w-[550px] h-[250px] sm:h-[550px] bg-emerald-500/10 blur-[70px] sm:blur-[110px] rounded-full"
         />
       </div>
 
-      {/* FIXED NAVBAR: Pinned directly to viewport context with custom side alignment margins */}
-      <header className="fixed top-0 left-0 right-0 flex justify-between items-center px-6 md:px-16 lg:px-24 border-b border-gray-800/30 h-[90px] bg-brand-dark/70 backdrop-blur-md z-50 transition-all duration-300">
+      {/* FIXED RESPONSIVE NAVBAR */}
+      <header className="fixed top-0 left-0 right-0 flex justify-between items-center px-6 md:px-16 lg:px-24 border-b border-gray-800/30 h-[80px] md:h-[90px] bg-brand-dark/80 backdrop-blur-md z-50 transition-all duration-300">
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="text-xl font-bold tracking-tight text-white select-none cursor-pointer"
-          onClick={() => document.getElementById("home")?.scrollIntoView({ behavior: "smooth" })}
+          className="text-lg md:text-xl font-bold tracking-tight text-white select-none cursor-pointer z-50"
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            setIsMenuOpen(false);
+          }}
         >
-          Sheraz_<span className="text-brand-teal">Design</span>
+          Sheraz_<span className="text-brand-teal">Portfolio</span>
         </motion.div>
         
-        {/* Tracked Navbar Links */}
-        <nav className="flex gap-8 text-sm font-medium h-full items-center">
+        {/* Desktop Tracked Navbar Links */}
+        <nav className="hidden md:flex gap-8 text-sm font-medium h-full items-center">
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -140,7 +151,6 @@ export default function Home() {
             >
               {item.label}
               
-              {/* Animated Underline */}
               {activeSection === item.id && (
                 <motion.div
                   layoutId="activeNavbarUnderline"
@@ -151,27 +161,65 @@ export default function Home() {
             </a>
           ))}
         </nav>
+
+        {/* Mobile Menu Trigger Button */}
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="flex md:hidden text-gray-400 hover:text-white focus:outline-none z-50 p-2 transition-colors duration-200"
+          aria-label="Toggle navigation menu"
+        >
+          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        {/* Mobile Menu Overlay Dropdown */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="absolute top-[80px] left-0 right-0 bg-brand-dark/95 border-b border-gray-800/90 backdrop-blur-xl flex flex-col p-6 gap-4 md:hidden z-40 shadow-2xl"
+            >
+              {navItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`text-base font-medium py-2.5 px-2 rounded-lg transition-colors duration-200 ${
+                    activeSection === item.id 
+                      ? "text-brand-teal bg-gray-900/40 font-semibold" 
+                      : "text-gray-400 hover:text-white hover:bg-gray-900/20"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* Hero Body Layout Grid */}
-      <main id="home" className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 min-h-[calc(100vh-90px)] py-12 relative pb-40 z-10">
+      {/* FIX: Increased bottom padding (pb-44) on mobile so stacked consoles don't clip text elements */}
+      <main id="home" className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-90px)] py-8 md:py-12 relative pb-44 md:pb-40 z-10">
         
         {/* Left Column: Headline & CTAs */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-6 flex flex-col justify-center lg:block">
           
           {/* Dynamic Rolling Status Badge */}
           <motion.div
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="inline-flex items-center gap-2.5 bg-gray-900/60 backdrop-blur-md border border-gray-800/85 px-4 py-2 rounded-full text-xs font-mono text-gray-300 shadow-sm select-none cursor-default hover:border-brand-teal/30 transition-colors overflow-hidden h-9"
+            className="inline-flex items-center gap-2.5 bg-gray-900/60 backdrop-blur-md border border-gray-800/85 px-4 py-2 rounded-full text-[11px] sm:text-xs font-mono text-gray-300 shadow-sm select-none cursor-default hover:border-brand-teal/30 transition-colors overflow-hidden h-9 max-w-full"
           >
             <span className="relative flex h-2 w-2 flex-shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             
-            <div className="relative overflow-hidden h-4 flex items-center pr-2">
+            <div className="relative overflow-hidden h-4 flex items-center pr-2 max-w-[calc(100vw-80px)] sm:max-w-none">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={textIndex}
@@ -179,7 +227,7 @@ export default function Home() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: -16, opacity: 0 }}
                   transition={{ duration: 0.35, ease: "easeInOut" }}
-                  className="whitespace-nowrap tracking-wide"
+                  className="whitespace-nowrap tracking-wide break-all"
                 >
                   {statusLines[textIndex]}
                 </motion.span>
@@ -193,16 +241,16 @@ export default function Home() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="pt-1"
           >
-            <h1 className="tracking-tight leading-none uppercase select-none mb-4">
-              <span className="text-sm md:text-base font-mono tracking-widest text-brand-teal block normal-case font-bold mb-4">
+            <h1 className="tracking-tight leading-tight uppercase select-none mb-4">
+              <span className="text-xs sm:text-sm md:text-base font-mono tracking-widest text-brand-teal block normal-case font-bold mb-3 md:mb-4">
                 Hi, I am Sheraz Asad
               </span>
-              <span className="text-5xl md:text-6xl lg:text-7xl font-black block text-white mb-2">
+              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black block text-white mb-1 md:mb-2">
                 Full Stack Mind.
               </span>
-              <span className="text-5xl md:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-emerald-400 block">
-                Front-End Soul.
-              </span>
+              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-transparent bg-clip-text bg-linear-to-r from-brand-teal to-emerald-400 block font-black">
+  Front-End Soul.
+</span>
             </h1>
           </motion.div>
 
@@ -211,11 +259,11 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="flex flex-wrap items-center gap-4 pt-2"
+            className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2"
           >
             <a 
               href="#contact" 
-              className="bg-brand-teal hover:bg-brand-teal-hover text-brand-dark font-bold px-8 py-3.5 rounded-full transition-all shadow-lg shadow-brand-teal/20 hover:scale-105 active:scale-95 inline-block text-center cursor-pointer"
+              className="flex-1 sm:flex-none bg-brand-teal hover:bg-brand-teal-hover text-brand-dark font-bold px-6 sm:px-8 py-3.5 rounded-full transition-all shadow-lg shadow-brand-teal/20 hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
             >
               Hire me
             </a>
@@ -223,16 +271,16 @@ export default function Home() {
             <a 
               href="/Sheraz-Asad_CV.pdf"
               download="Sheraz-Asad_CV.pdf"
-              className="flex items-center gap-2 bg-gray-900/60 hover:bg-gray-800/80 border border-gray-800 text-gray-200 font-semibold px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-gray-900/60 hover:bg-gray-800/80 border border-gray-800 text-gray-200 font-semibold px-5 sm:px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
             >
               Download CV
-              <Download size={16} />
+              <Download size={15} />
             </a>
           </motion.div>
         </div>
 
         {/* Right Column: Floating Asset Circle Cloud */}
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 w-full max-w-[400px] lg:max-w-none mx-auto">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -242,23 +290,27 @@ export default function Home() {
           </motion.div>
         </div>
 
-        {/* Console Status Bar */}
-        <div className="absolute bottom-20 left-0 w-full border-t border-b border-gray-800/40 bg-gray-950/20 backdrop-blur-[2px] py-3 hidden md:flex justify-between items-center px-4 font-mono text-[11px] text-gray-500 select-none">
-          <div className="flex items-center gap-6">
+        {/* FIX: FIXED & MOBILE RESPONSIVE CONSOLE STATUS BAR */}
+        <div className="absolute bottom-16 md:bottom-20 left-0 w-full border-t border-b border-gray-800/40 bg-gray-950/40 backdrop-blur-[3px] py-2.5 md:py-3 flex flex-col md:flex-row justify-between items-center px-4 md:px-6 font-mono text-[10px] md:text-[11px] text-gray-500 select-none gap-2.5 md:gap-0">
+          
+          {/* Metrics Wrapper (Spread out evenly on mobile, grouped on desktop) */}
+          <div className="flex items-center justify-between w-full md:w-auto md:gap-6 border-b border-gray-800/20 md:border-none pb-2 md:pb-0">
             <div className="flex items-center gap-2">
               <span className="text-brand-teal">LOC:</span>
               <span className="text-gray-400">PAKISTAN / REMOTE</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-brand-teal">TIME:</span>
-              <span className="text-gray-400 min-w-[65px]">{time || "00:00:00"}</span>
+              {/* Ticking clock output stays fully visible here */}
+              <span className="text-gray-400 min-w-[65px] text-right md:text-left font-bold">{time || "00:00:00"}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 pr-2">
-            <span className="text-emerald-500 font-bold animate-pulse">●</span>
+          {/* Terminal Console Output Ticker Wrapper */}
+          <div className="flex items-center justify-center md:justify-end gap-2 w-full md:w-auto">
+            <span className="text-emerald-500 font-bold animate-pulse text-[8px]">●</span>
             <span className="text-gray-600">CONSOLE:</span>
-            <div className="relative h-4 overflow-hidden min-w-[220px] text-right">
+            <div className="relative h-4 overflow-hidden min-w-[190px] sm:min-w-[220px] text-center md:text-right">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={logIndex}
@@ -266,7 +318,7 @@ export default function Home() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: -10, opacity: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="text-gray-400 block font-bold text-emerald-400/80"
+                  className="text-gray-400 block font-bold text-emerald-400/80 tracking-wide"
                 >
                   {terminalLogs[logIndex]}
                 </motion.span>
