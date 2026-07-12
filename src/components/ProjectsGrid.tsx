@@ -36,6 +36,16 @@ const projectsData = [
     desc: "An intelligent evaluation processor leveraging machine learning integration layers to dynamically generate tailored questionnaires and evaluate performance metrics."
   },
   {
+    title: "Dynamic CV Tailor Suite",
+    repo: "Shazzi00/cv-tailor-engine",
+    desc: "An automated resume customization system using contextual semantic profiling models to dynamically cross-reference and adapt applicant metrics against targeted job matrices."
+  },
+  {
+    title: "Coffee Shop ",
+    repo: "Shazzi00/coffee-shop-portal",
+    desc: "A high-fidelity headless e-commerce interface equipped with instant state-driven order selections, interactive cart managers, and asynchronous processing tunnels."
+  },
+  {
     title: "Publisher Monetization Grid",
     repo: "sourcingsquare-com/publisher-dashboard",
     desc: "A high-throughput platform interface optimized for tracking publisher spaces, advertisement delivery networks, and real-time revenue telemetry tracking charts."
@@ -86,7 +96,7 @@ export default function ProjectsGrid() {
             </p>
           </div>
           <span className="font-mono text-[11px] text-gray-500 bg-gray-950/40 border border-gray-900 px-3 py-1.5 rounded-lg select-none">
-            TOTAL_WORK_LOAD // 08_MODULES_ACTIVE
+            TOTAL_WORK_LOAD // 10_MODULES_ACTIVE
           </span>
         </div>
 

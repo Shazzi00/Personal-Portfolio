@@ -249,34 +249,44 @@ export default function Home() {
                 Full Stack Mind.
               </span>
               <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-transparent bg-clip-text bg-linear-to-r from-brand-teal to-emerald-400 block font-black">
-  Front-End Soul.
-</span>
+        Front-End Soul.
+       </span>
             </h1>
           </motion.div>
 
           {/* Action Triggers */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2"
-          >
-            <a 
-              href="#contact" 
-              className="flex-1 sm:flex-none bg-brand-teal hover:bg-brand-teal-hover text-brand-dark font-bold px-6 sm:px-8 py-3.5 rounded-full transition-all shadow-lg shadow-brand-teal/20 hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
-            >
-              Hire me
-            </a>
-            
-            <a 
-              href="/Sheraz-Asad_CV.pdf"
-              download="Sheraz-Asad_CV.pdf"
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-gray-900/60 hover:bg-gray-800/80 border border-gray-800 text-gray-200 font-semibold px-5 sm:px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
-            >
-              Download CV
-              <Download size={15} />
-            </a>
-          </motion.div>
+          {/* Action Triggers */}
+<motion.div 
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ delay: 0.2, duration: 0.5 }}
+  className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2"
+>
+  <a 
+    href="#contact" 
+    className="flex-1 sm:flex-none bg-brand-teal hover:bg-brand-teal-hover text-brand-dark font-bold px-6 sm:px-8 py-3.5 rounded-full transition-all shadow-lg shadow-brand-teal/20 hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
+  >
+    Hire me
+  </a>
+  
+  <a 
+    href="/Sheraz-Asad_CV.pdf"
+    download="Sheraz-Asad_CV.pdf"
+    className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-brand-teal/5 hover:bg-brand-teal/10 border border-brand-teal/30 hover:border-brand-teal text-brand-teal font-semibold px-5 sm:px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
+  >
+    Download CV
+    <Download size={15} />
+  </a>
+
+  <a 
+    href="/certificate.jpeg"
+    download="Sheraz-Asad_Certificate.jpeg"
+    className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-brand-teal/5 hover:bg-brand-teal/10 border border-brand-teal/30 hover:border-brand-teal text-brand-teal font-semibold px-5 sm:px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
+  >
+    Download Certificate
+    <Download size={15} />
+  </a>
+</motion.div>
         </div>
 
         {/* Right Column: Floating Asset Circle Cloud */}
