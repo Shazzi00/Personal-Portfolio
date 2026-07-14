@@ -260,11 +260,13 @@ export default function Home() {
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ delay: 0.2, duration: 0.5 }}
-  className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2"
+ 
+  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 w-full"
 >
   <a 
     href="#contact" 
-    className="flex-1 sm:flex-none bg-brand-teal hover:bg-brand-teal-hover text-brand-dark font-bold px-6 sm:px-8 py-3.5 rounded-full transition-all shadow-lg shadow-brand-teal/20 hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
+
+    className="w-full sm:w-auto bg-brand-teal hover:bg-brand-teal-hover text-brand-dark font-bold px-6 sm:px-8 py-3.5 rounded-full transition-all shadow-lg shadow-brand-teal/20 hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
   >
     Hire me
   </a>
@@ -272,7 +274,8 @@ export default function Home() {
   <a 
     href="/Sheraz-Asad_CV.pdf"
     download="Sheraz-Asad_CV.pdf"
-    className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-brand-teal/5 hover:bg-brand-teal/10 border border-brand-teal/30 hover:border-brand-teal text-brand-teal font-semibold px-5 sm:px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
+    
+    className="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand-teal/5 hover:bg-brand-teal/10 border border-brand-teal/30 hover:border-brand-teal text-brand-teal font-semibold px-5 sm:px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
   >
     Download CV
     <Download size={15} />
@@ -281,7 +284,8 @@ export default function Home() {
   <a 
     href="/certificate.jpeg"
     download="Sheraz-Asad_Certificate.jpeg"
-    className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-brand-teal/5 hover:bg-brand-teal/10 border border-brand-teal/30 hover:border-brand-teal text-brand-teal font-semibold px-5 sm:px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
+
+    className="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand-teal/5 hover:bg-brand-teal/10 border border-brand-teal/30 hover:border-brand-teal text-brand-teal font-semibold px-5 sm:px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
   >
     Download Certificate
     <Download size={15} />
