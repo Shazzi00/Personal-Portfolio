@@ -272,8 +272,8 @@ export default function Home() {
   </a>
   
   <a 
-    href="/Sheraz_Asad_CV.pdf"
-    download="Sheraz_Asad_CV.pdf"
+    href="/Sheraz_Asad_Cv.pdf"
+    download="Sheraz_Asad_Cv.pdf"
     
     className="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand-teal/5 hover:bg-brand-teal/10 border border-brand-teal/30 hover:border-brand-teal text-brand-teal font-semibold px-5 sm:px-6 py-3.5 rounded-full transition-all hover:scale-105 active:scale-95 text-center cursor-pointer text-sm sm:text-base"
   >
